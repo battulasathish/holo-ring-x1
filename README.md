@@ -28,3 +28,17 @@ The features above are design goals, not yet a finished device.
 
 ## Firmware
 Built on the nRF Connect SDK.
+
+## Repository Layout
+```
+firmware/
+  CMakeLists.txt, prj.conf
+  src/main.c        BLE advertising + IMU reading
+  src/gesture.c/.h  threshold-based tap / shake detection
+  boards/           devicetree overlay (placeholder pins)
+```
+
+## Firmware Status
+This is an early skeleton, **not yet compiled or tested on hardware**. It advertises over BLE and reads the IMU to detect tap and shake. Voice control, projector control and power management are still to do. Set the real SPI pins in the overlay and check the driver options in `prj.conf` for your nRF Connect SDK version.
+
+Build (nRF Connect SDK): `west build -b nrf52840dk_nrf52840 firmware`
